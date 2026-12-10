@@ -70,9 +70,7 @@ form.addEventListener("submit", async (e) => {
   activeSource = "all";
 
   try {
-    // Correct URL wrapped in CORS Proxy
-    const target = `https://pdfonly-api.arsalankhan1333333abc.workers.dev?q=${encodeURIComponent(query)}`;
-    const r = await fetch(`https://corsproxy.io/?${encodeURIComponent(target)}`);
+    const r = await fetch(`https://pdfonly-api.arsalankhan1333333abc.workers.dev?q=${encodeURIComponent(query)}`);
     
     if (!r.ok) throw new Error("HTTP " + r.status);
     const data = await r.json();
@@ -85,14 +83,13 @@ form.addEventListener("submit", async (e) => {
       renderResults();
     }
   } catch (err) {
-    status.textContent = "Search failed: " + err.message + " (Make sure your Cloudflare worker is deployed).";
+    status.textContent = "Search failed: " + err.message + ". Check the server log.";
   } finally {
     btn.disabled = false;
     btn.textContent = "Search";
   }
 });
 
-// Press "/" anywhere to focus the search box
 document.addEventListener("keydown", (e) => {
   if (e.key === "/" && document.activeElement !== qEl) {
     e.preventDefault();

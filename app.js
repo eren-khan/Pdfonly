@@ -70,10 +70,14 @@ form.addEventListener("submit", async (e) => {
   activeSource = "all";
 
   try {
-    const r = await fetch(`https://pdfonly-api.arsalankhan33333abc.workers.dev?q=${encodeURIComponent(query)}`);
+    // YOUR EXACT URL with the CORS proxy wrapped around it
+    const target = `https://pdfonly-api.arsalankhan1333333abc.workers.dev?q=${encodeURIComponent(query)}`;
+    const r = await fetch(`https://corsproxy.io/?${encodeURIComponent(target)}`);
+    
     if (!r.ok) throw new Error("HTTP " + r.status);
     const data = await r.json();
     allResults = data.results || [];
+    
     if (!allResults.length) {
       status.textContent = "No results. Try a broader query.";
     } else {

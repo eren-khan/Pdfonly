@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDFonly — calm, clean PDF search</title>
+  <meta name="description" content="Search open-access PDFs. No ads, no spam, no fake download buttons.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <h1>PDFonly</h1>
+      <p class="tagline">Calm, clean search for free, open PDFs. No ads. No junk.</p>
+    </header>
+
+    <form id="search">
+      <input id="q" type="search" placeholder="Search papers, books, topics, authors…" autofocus required>
+      <button type="submit">Search</button>
+    </form>
+
+    <div id="filters" class="filters"></div>
+    <p id="status" class="status"></p>
+    <section id="results"></section>
+
+    <blockquote class="quote">
+      <p>Knowledge is something that no person can take from you. Knowledge is more powerful than anything.</p>
+      <cite>~ Rehan Khan</cite>
+    </blockquote>
+
+    <footer>
+      <p>Sources: arXiv · OpenAlex · Project Gutenberg · Internet Archive · DOAJ · Semantic Scholar</p>
+      <p class="small">Only links to legitimately free, open-access PDFs. No trackers, no cookies.</p>
+      <p class="credit">Made by <span class="author">Eren Khan</span> <span class="aka">(aka Rehan Khan)</span></p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

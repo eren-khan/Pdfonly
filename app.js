@@ -70,7 +70,7 @@ form.addEventListener("submit", async (e) => {
   activeSource = "all";
 
   try {
-    const r = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+    const r = await fetch(`https://pdfonly-api.arsalankhan33333abc.workers.dev?q=${encodeURIComponent(query)}`);
     if (!r.ok) throw new Error("HTTP " + r.status);
     const data = await r.json();
     allResults = data.results || [];

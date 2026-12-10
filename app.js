@@ -70,7 +70,7 @@ form.addEventListener("submit", async (e) => {
   activeSource = "all";
 
   try {
-    // YOUR EXACT URL with the CORS proxy wrapped around it
+    // Correct URL wrapped in CORS Proxy
     const target = `https://pdfonly-api.arsalankhan1333333abc.workers.dev?q=${encodeURIComponent(query)}`;
     const r = await fetch(`https://corsproxy.io/?${encodeURIComponent(target)}`);
     
@@ -85,7 +85,7 @@ form.addEventListener("submit", async (e) => {
       renderResults();
     }
   } catch (err) {
-    status.textContent = "Search failed: " + err.message + ". Check the server log.";
+    status.textContent = "Search failed: " + err.message + " (Make sure your Cloudflare worker is deployed).";
   } finally {
     btn.disabled = false;
     btn.textContent = "Search";
